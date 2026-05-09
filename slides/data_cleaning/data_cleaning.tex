@@ -1,0 +1,128 @@
+\documentclass{beamer}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz} 
+\usepackage{chronology}
+\usetikzlibrary{decorations.pathreplacing,calligraphy}
+\usetikzlibrary{positioning, arrows.meta, calc}
+
+\usepackage{array}
+\usepackage{appendixnumberbeamer}
+
+\usepackage{subcaption}
+\usepackage[font=small,labelfont=bf,
+   justification=justified,
+   format=plain]{caption}
+
+\usetikzlibrary{positioning}
+
+\usepackage{lipsum} 
+\setbeamersize{text margin left=5mm,text margin right=5mm} 
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{../../../../../Dropbox/nyc_learning/output}}
+% \usepackage{beamerthemesplit} // Activate for custom appearance
+
+\title{NYC Learning: Data Cleaning}
+\author{Tyler Jacobson}
+\date{\today}
+\AtBeginSection[]{
+  \begin{frame}[noframenumbering]
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \usebeamerfont{title}\insertsectionhead\par%
+  \end{beamercolorbox}
+  \vfill
+  \end{frame}
+}
+\beamertemplatenavigationsymbolsempty
+
+\begin{document}
+\maketitle
+
+\begin{frame}
+    \frametitle{Goal}
+    The research question is: is there evidence of learning by doing on behalf of firms. The regression to run is:
+    $$\ln Y_{ij} = \beta_0 + \beta_1 \ln exp_{ij} + \theta_j + \gamma_t + \epsilon_{ij}$$
+    \begin{itemize}
+    \item $Y_{ij}$ is either: length of the permitting process, whether there is a withdrawal, or the size of the building being proposed
+    \item $exp_{ij}$ is the amount of experience firm $j$ has when making project $i$ 
+    \item $\theta_j$ is a firm fixed effect 
+    \item $\gamma_t$ is a time fixed effect
+    \end{itemize}
+    The key variables to have right are the outcomes, so filing length, size of the building, and the withdrawal flag. Then getting the algorithm right and the experience is the most important thing. So making sure we have the right information on the person applying for things is crucial. 
+\end{frame}
+
+\section{DOB Permits}
+\begin{frame}
+    \frametitle{DOB Permits Overview}
+    \begin{itemize}
+    \item Downloaded from \hyperlink{https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a/about_data}{Open Data}
+    
+    \end{itemize}
+    \begin{quote}
+    Each row/record in this dataset represents the life cycle of one permit for one work type. The dataset is updated daily with new records, and each existing record will be updated as the permit application moves through the approval process to reflect the latest status of the application.
+    \end{quote}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Initial Cleaning}
+    \begin{itemize}
+    \item Do File: 
+    \item Keeps if permit is for a new building and the initial filing. The other option is a renewal. 
+    \item Then keeps the earliest issuance date for each JOB
+    \end{itemize}
+\end{frame}
+
+\section{DOB Jobs}
+
+
+\begin{frame}
+    \frametitle{Units Over Time in DOB JOBs}
+    \begin{figure}[H]
+        \includegraphics[width=.9\textwidth]{data_checks/dob_jobs/ts_new_units_year_dob_jobs.pdf}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Units Over Time in DOB Jobs Compared with Census}
+    \begin{figure}[H]
+        \includegraphics[width=.9\textwidth]{data_checks/dob_jobs/ts_new_units_year_dob_jobs_census.pdf}
+    \end{figure}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Units Over Time in FRED}
+    \begin{figure}[H]
+        \includegraphics[width=.9\textwidth]{fredgraph_units.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Linking Permits with Jobs Seem to Get Right Number}
+    \begin{figure}[H]
+        \includegraphics[width=.9\textwidth]{data_checks/dob_jobs/ts_new_units_year_dob_permits_jobs_census.pdf}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Units Over Time in DOB NOW}
+    \begin{figure}[H]
+        \includegraphics[width=.9\textwidth]{data_checks/dob_jobs_now/ts_new_units_year_dob_jobs_now.pdf}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Definitions}
+    \begin{itemize}
+    \item Building Identification Number: ``Building Identification Number. A number assigned by City Planning and used by Dept. of Buildings to reference information pertaining to an individual building.''
+    \item Borough Block Lot: ``Borough, block, and lot number for the tax lot that the footprint is physically located within.''
+    \item Withdrawal Flag: ``One example for why a permit may be withdrawn is if the industry professional named in the permit leaves the job, such as when the building owner switches from one plumber to another. The new plumber would have to apply for a permit in his/her own name. There may be other reasons for withdrawing a permit.''
+    \end{itemize}
+\end{frame}
+
+
+
+\end{document}
